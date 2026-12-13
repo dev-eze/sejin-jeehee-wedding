@@ -10605,6 +10605,11 @@ em.space {
 .photo_landscape .photo_motion{left:8%;width:84%}
 .photo_landscape .photo_image{aspect-ratio:4/3}
 .photo_evening .photo_image img{filter:brightness(.76) contrast(1.08) saturate(1.14) hue-rotate(-8deg)}
+/* 캡처 여백만 가린다. 사진 원본과 인화지 프레임은 유지한다. */
+.photo_pair .photo_image img[src*="/15-prayer-pair-left.jpg"]{object-position:right center}
+.photo_pair .photo_image img[src*="/16-prayer-pair-right.jpg"]{width:calc(100% * 1197 / 1194);height:calc(100% * 1600 / 1594)}
+.photo_view_image[src*="/15-prayer-pair-left.jpg"]{clip-path:inset(0 0 0 calc(100% * 3 / 927))}
+.photo_view_image[src*="/16-prayer-pair-right.jpg"]{clip-path:inset(0 calc(100% * 3 / 1197) calc(100% * 6 / 1600) 0)}
 @keyframes paperBreezeA{0%,100%{transform:rotate(calc(var(--rest-angle) - var(--sway)))}31%{transform:rotate(calc(var(--rest-angle) + var(--sway)*.72)) translateY(var(--float))}67%{transform:rotate(calc(var(--rest-angle) + var(--sway)*.18)) translateY(calc(var(--float)*-.35))}}
 @keyframes paperBreezeB{0%,100%{transform:rotate(calc(var(--rest-angle) + var(--sway)*.6)) translateY(calc(var(--float)*.2))}42%{transform:rotate(calc(var(--rest-angle) - var(--sway))) translateY(calc(var(--float)*-.5))}79%{transform:rotate(calc(var(--rest-angle) + var(--sway)*.25)) translateY(var(--float))}}
 @keyframes paperBreezeC{0%,100%{transform:rotate(var(--rest-angle)) translateY(calc(var(--float)*-.4))}24%{transform:rotate(calc(var(--rest-angle) - var(--sway)*.7)) translateY(var(--float))}73%{transform:rotate(calc(var(--rest-angle) + var(--sway)))}}
@@ -13203,7 +13208,8 @@ const a89_0x729279=a89_0x1268;(function(_0x1c2c91,_0x4357cd){const _0x147be4=a89
 
 
 <!-- 폴라로이드 사진첩: 사진 원본은 유지하고 종이 프레임만 움직인다. -->
-<script src="photos/photos.js?v=20261214-gallery"></script>
+<script src="assets/photo-tone.js"></script>
+<script src="photos/photos.js?v=20261214-selection"></script>
 <script>
 (function () {
     var strip = document.getElementById('photoStrip');
@@ -13220,6 +13226,11 @@ const a89_0x729279=a89_0x1268;(function(_0x1c2c91,_0x4357cd){const _0x147be4=a89
     var angles = [-4, 3, -2.8, 2.6, -3.2, 1.8, -2.4, 3, -2, 2.8, -2.6, 1.6, -3];
     var cards = [];
     var descriptions = {
+        'story-02.jpg': '노을이 비치는 소파에 손을 포개고 앉은 두 사람',
+        'story-04.jpg': '비눗방울 사이에서 흰 꽃다발을 든 신랑',
+        'story-05.jpg': '비눗방울이 날리는 정원에서 손을 잡은 두 사람',
+        'story-06.jpg': '보랏빛 꽃다발을 내려다보는 신부',
+        'story-08.jpg': '흰 소파에서 마주 보는 두 사람',
         '00-hands.jpg': '나란히 노트북을 쓰는 두 사람의 손',
         '02-wedding.jpg': '창가에 앉은 신랑',
         '13-table.jpg': '꽃다발과 책이 놓인 테이블에서 서로 바라보는 두 사람',
@@ -13274,10 +13285,10 @@ const a89_0x729279=a89_0x1268;(function(_0x1c2c91,_0x4357cd){const _0x147be4=a89
     var landscapes = ['18-garden-seated.jpg', 'rev-2465.jpg', 'rev-9740.jpg'];
     // PPT의 사진 비율을 유지하고 같은 쌍의 인쇄물 높이를 맞춘다.
     var pairSizes = {
-        '15-prayer-pair-left.jpg': [504, 870],
+        '15-prayer-pair-left.jpg': [924, 1600],
         '15-prayer-pair-right.jpg': [911, 1280],
         '16-prayer-pair-left.jpg': [923, 1704],
-        '16-prayer-pair-right.jpg': [874, 1168]
+        '16-prayer-pair-right.jpg': [1194, 1594]
     };
     var frag = document.createDocumentFragment();
     slides.forEach(function (names, i) {
@@ -13316,13 +13327,14 @@ const a89_0x729279=a89_0x1268;(function(_0x1c2c91,_0x4357cd){const _0x147be4=a89
             if (pairSize) imageBox.style.aspectRatio = pairSize[0] + ' / ' + pairSize[1];
             if (!isPair && name === '13-table.jpg') imageBox.style.aspectRatio = '1086 / 1330';
             var image = document.createElement('img');
+            if (window.applyStoryTone) window.applyStoryTone(image, name);
             image.alt = descriptions[name] || (i + 1) + '번째 추억 사진';
             image.width = landscape ? 1600 : 1200;
             image.height = landscape ? 1200 : 1600;
             image.loading = 'lazy';
             image.decoding = 'async';
             image.draggable = false;
-            var source = 'photos/' + encodeURIComponent(name) + '?v=20261214-gallery';
+            var source = 'photos/' + encodeURIComponent(name) + '?v=20261214-selection';
             var settled = false, retried = false;
             function ready() {
                 if (settled) return;
