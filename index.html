@@ -10598,6 +10598,12 @@ em.space {
 .photo_pair .photo_print{flex:var(--pair-weight,1) 1 0;min-width:0;width:0;padding:1.5cqw 1.5cqw 4.5cqw;filter:drop-shadow(1cqw 2cqw 1cqw #5d432a24)}
 .photo_pair .photo_image{width:100%;height:auto;aspect-ratio:3/4}
 .photo_pair .photo_image img{object-fit:cover}
+.photo_trio .photo_motion{left:3%;width:94%;gap:2cqw}
+.photo_trio .photo_print{padding:1cqw 1cqw 3cqw}
+.photo_trio .photo_print:first-child{margin-right:2cqw}
+.photo_trio .photo_clip{top:-6cqw;width:2.6cqw;height:9.6cqw}
+.photo_landscape .photo_motion{left:8%;width:84%}
+.photo_landscape .photo_image{aspect-ratio:4/3}
 .photo_evening .photo_image img{filter:brightness(.76) contrast(1.08) saturate(1.14) hue-rotate(-8deg)}
 @keyframes paperBreezeA{0%,100%{transform:rotate(calc(var(--rest-angle) - var(--sway)))}31%{transform:rotate(calc(var(--rest-angle) + var(--sway)*.72)) translateY(var(--float))}67%{transform:rotate(calc(var(--rest-angle) + var(--sway)*.18)) translateY(calc(var(--float)*-.35))}}
 @keyframes paperBreezeB{0%,100%{transform:rotate(calc(var(--rest-angle) + var(--sway)*.6)) translateY(calc(var(--float)*.2))}42%{transform:rotate(calc(var(--rest-angle) - var(--sway))) translateY(calc(var(--float)*-.5))}79%{transform:rotate(calc(var(--rest-angle) + var(--sway)*.25)) translateY(var(--float))}}
@@ -13197,7 +13203,7 @@ const a89_0x729279=a89_0x1268;(function(_0x1c2c91,_0x4357cd){const _0x147be4=a89
 
 
 <!-- 폴라로이드 사진첩: 사진 원본은 유지하고 종이 프레임만 움직인다. -->
-<script src="photos/photos.js?v=20261104-remove-from-end"></script>
+<script src="photos/photos.js?v=20261214-gallery"></script>
 <script>
 (function () {
     var strip = document.getElementById('photoStrip');
@@ -13215,53 +13221,57 @@ const a89_0x729279=a89_0x1268;(function(_0x1c2c91,_0x4357cd){const _0x147be4=a89
     var cards = [];
     var descriptions = {
         '00-hands.jpg': '나란히 노트북을 쓰는 두 사람의 손',
-        '01-wedding.jpg': '베일 아래에서 서로를 바라보는 두 사람',
         '02-wedding.jpg': '창가에 앉은 신랑',
-        '05-wedding.jpg': '베일을 사이에 두고 마주 선 두 사람',
-        '06-wedding.jpg': '테이블에 마주 앉은 두 사람',
-        '07-wedding.jpg': '꽃다발을 든 신부',
-        '09-wedding.jpg': '노트북을 함께 보며 마주 보는 두 사람',
-        '10-wedding.jpg': '창가에서 꽃다발을 들고 마주 선 두 사람',
-        '11-wedding.jpg': '나란히 노트북을 든 두 사람',
-        '12-wedding.jpg': '정원에 꽃다발을 들고 선 신부',
         '13-table.jpg': '꽃다발과 책이 놓인 테이블에서 서로 바라보는 두 사람',
         '14-groom-sleeve.jpg': '소파에 앉아 셔츠 소매를 걷는 신랑',
         '15-prayer-pair-left.jpg': '기도하는 신랑을 장난스럽게 바라보는 신부',
         '15-prayer-pair-right.jpg': '촛불과 꽃다발 앞에서 눈을 감고 기도하는 신랑',
         '16-prayer-pair-left.jpg': '촛불 앞에서 두 손을 모으고 눈을 감은 신부',
         '16-prayer-pair-right.jpg': '기도하는 신부를 장난스럽게 바라보는 신랑',
-        '17-bride-bouquet.jpg': '소파에 앉아 보랏빛 꽃다발을 내려다보는 신부',
         '18-garden-seated.jpg': '흰 벽돌과 수국 앞에 앉아 서로 바라보는 두 사람',
         '19-garden-standing.jpg': '초록 나무 아래 손을 잡고 나란히 선 두 사람',
         '20-garden-bride.jpg': '정원에서 흰 꽃다발을 들고 미소 지으며 내려다보는 신부',
         '21-garden-bride-front.jpg': '정원에서 흰 꽃다발과 드레스 자락을 들고 내려다보는 신부',
         '22-garden-pair-left.jpg': '나무 아래 손을 잡고 서로 바라보는 두 사람',
         '23-garden-pair-right.jpg': '나무 아래 손을 잡고 정면을 바라보는 두 사람',
-        '24-garden-collage.jpg': '손을 잡은 모습과 수국 앞에 앉은 두 사람을 담은 세 컷 콜라주',
-        '25-studio-white.jpg': '밝은 스튜디오에서 나란히 포즈를 취한 신부와 앉아 있는 신랑'
+        'rev-1383.jpg': '흰 드레스를 펼쳐 든 신부와 검은 정장 차림으로 앉은 신랑',
+        'rev-2414.jpg': '창가에서 꽃다발을 들고 함께 웃는 두 사람',
+        'rev-2465.jpg': '흰 벽돌 앞에서 서로를 바라보는 두 사람',
+        'rev-2960.jpg': '수국 앞에서 신랑의 넥타이를 잡은 신부',
+        'rev-3042.jpg': '흰 벽돌 앞에 앉은 신부와 곁에서 바라보는 신랑',
+        'rev-3175.jpg': '초록 정원이 보이는 창가의 신랑',
+        'rev-3526.jpg': '정원에서 흰 꽃다발을 들고 선 신부',
+        'rev-3597.jpg': '흰 꽃다발을 내밀며 정면을 바라보는 신부',
+        'rev-3711.jpg': '정원에서 꽃다발을 사이에 두고 웃는 두 사람',
+        'rev-4079.jpg': '신랑에게 기대어 미소 짓는 신부',
+        'rev-4141.jpg': '정원에서 손잡고 양옆을 바라보는 두 사람',
+        'rev-4809.jpg': '검은 소파에서 턱을 괸 신부와 옆에 앉은 신랑',
+        'rev-5057.jpg': '어스름한 정원에서 베일 양쪽을 잡고 마주 보는 두 사람',
+        'rev-5103.jpg': '베일을 들어 올리며 신부를 바라보는 신랑',
+        'rev-5145.jpg': '테이블 앞에서 기도하는 신부와 곁에서 바라보는 신랑',
+        'rev-5379.jpg': '흰 드레스 차림으로 선 신부와 꽃다발을 들고 앉은 신랑',
+        'rev-5505.jpg': '따뜻한 조명 아래 각자 노트북을 든 두 사람',
+        'rev-5724.jpg': '침대에 나란히 앉아 노트북을 함께 보는 두 사람',
+        'rev-9607.jpg': '검은 소파에 앉아 마주 보며 웃는 두 사람',
+        'rev-9740.jpg': '책과 꽃다발이 놓인 테이블에서 눈을 맞추는 두 사람'
     };
-    // 밝은 실내에서 야외, 따뜻한 저녁 장면으로 이어지는 순서.
-    var photoOrder = [
-        '00-hands.jpg',
-        '06-wedding.jpg', '13-table.jpg', '25-studio-white.jpg', '17-bride-bouquet.jpg',
-        '02-wedding.jpg', '14-groom-sleeve.jpg', '10-wedding.jpg',
-        '18-garden-seated.jpg', '24-garden-collage.jpg', '19-garden-standing.jpg',
-        '22-garden-pair-left.jpg', '23-garden-pair-right.jpg',
-        '01-wedding.jpg', '05-wedding.jpg',
-        '07-wedding.jpg', '20-garden-bride.jpg', '21-garden-bride-front.jpg', '12-wedding.jpg',
-        '09-wedding.jpg', '11-wedding.jpg',
-        '15-prayer-pair-left.jpg', '15-prayer-pair-right.jpg',
-        '16-prayer-pair-left.jpg', '16-prayer-pair-right.jpg'
-    ];
-    photos = photoOrder.filter(function (name) { return photos.indexOf(name) !== -1; })
-        .concat(photos.filter(function (name) { return photoOrder.indexOf(name) === -1; }));
-    var photoPairs = [
+    // 한 줄이 한 화면이다. 추가 사진은 목록의 파일명 순서대로 이어 붙인다.
+    var groups = [
+        ['00-hands.jpg'],
+        ['13-table.jpg'],
         ['02-wedding.jpg', '14-groom-sleeve.jpg'],
+        ['18-garden-seated.jpg'],
+        ['19-garden-standing.jpg', '22-garden-pair-left.jpg', '23-garden-pair-right.jpg'],
         ['20-garden-bride.jpg', '21-garden-bride-front.jpg'],
-        ['22-garden-pair-left.jpg', '23-garden-pair-right.jpg'],
         ['15-prayer-pair-left.jpg', '15-prayer-pair-right.jpg'],
         ['16-prayer-pair-left.jpg', '16-prayer-pair-right.jpg']
     ];
+    var available = new Set(photos);
+    var slides = groups.map(function (group) {
+        return group.filter(function (name) { return available.delete(name); });
+    }).filter(function (group) { return group.length; });
+    available.forEach(function (name) { slides.push([name]); });
+    var landscapes = ['18-garden-seated.jpg', 'rev-2465.jpg', 'rev-9740.jpg'];
     // PPT의 사진 비율을 유지하고 같은 쌍의 인쇄물 높이를 맞춘다.
     var pairSizes = {
         '15-prayer-pair-left.jpg': [504, 870],
@@ -13269,25 +13279,20 @@ const a89_0x729279=a89_0x1268;(function(_0x1c2c91,_0x4357cd){const _0x147be4=a89
         '16-prayer-pair-left.jpg': [923, 1704],
         '16-prayer-pair-right.jpg': [874, 1168]
     };
-    var pairStarts = Object.create(null), pairEnds = Object.create(null);
-    photoPairs.forEach(function (pair) {
-        if (pair.every(function (name) { return photos.indexOf(name) !== -1; })) {
-            pairStarts[pair[0]] = pair;
-            pairEnds[pair[1]] = true;
-        }
-    });
-    var slides = [];
-    photos.forEach(function (name) {
-        if (!pairEnds[name]) slides.push(pairStarts[name] || [name]);
-    });
     var frag = document.createDocumentFragment();
     slides.forEach(function (names, i) {
         var isPair = names.length === 2;
+        var isTrio = names.length === 3;
+        var landscape = names.length === 1 && landscapes.indexOf(names[0]) !== -1;
         var card = document.createElement('div');
-        card.className = 'photo_item' + (isPair ? ' photo_pair' : '') + (pairSizes[names[0]] ? ' photo_evening' : '');
+        card.className = 'photo_item';
+        if (isPair || isTrio) card.classList.add('photo_pair');
+        if (isTrio) card.classList.add('photo_trio');
+        if (landscape) card.classList.add('photo_landscape');
+        if (pairSizes[names[0]]) card.classList.add('photo_evening');
         card.setAttribute('role', 'group');
         card.setAttribute('aria-roledescription', '슬라이드');
-        card.setAttribute('aria-label', (i + 1) + ' / ' + slides.length + (isPair ? ', 한 쌍의 사진' : ''));
+        card.setAttribute('aria-label', (i + 1) + ' / ' + slides.length + (isTrio ? ', 사진 세 장' : isPair ? ', 한 쌍의 사진' : ''));
         var motion = document.createElement('div');
         motion.className = 'photo_motion';
         var remaining = names.length;
@@ -13297,7 +13302,8 @@ const a89_0x729279=a89_0x1268;(function(_0x1c2c91,_0x4357cd){const _0x147be4=a89
             var pairSize = isPair && pairSizes[name];
             if (pairSize) paper.style.setProperty('--pair-weight', pairSize[0] / pairSize[1]);
             var variation = i + side * 3;
-            paper.style.setProperty('--rest-angle', (isPair ? (side ? 1.2 : -1.2) : angles[i % angles.length]) + 'deg');
+            var angle = isTrio ? [-1.6, -0.7, 0.9][side] : isPair ? (side ? 1.2 : -1.2) : angles[i % angles.length];
+            paper.style.setProperty('--rest-angle', angle + 'deg');
             paper.style.setProperty('--clip-angle', ((i + side) % 2 ? -6 : 8) + 'deg');
             paper.style.setProperty('--sway', (.19 + ((variation * 7) % 9) * .027).toFixed(3) + 'deg');
             paper.style.setProperty('--float', (.2 + ((variation * 5) % 6) * .1).toFixed(2) + 'px');
@@ -13309,19 +13315,14 @@ const a89_0x729279=a89_0x1268;(function(_0x1c2c91,_0x4357cd){const _0x147be4=a89
             imageBox.className = 'photo_image';
             if (pairSize) imageBox.style.aspectRatio = pairSize[0] + ' / ' + pairSize[1];
             if (!isPair && name === '13-table.jpg') imageBox.style.aspectRatio = '1086 / 1330';
-            if (!isPair && name === '18-garden-seated.jpg') imageBox.style.aspectRatio = '4 / 3';
-            if (!isPair && name === '24-garden-collage.jpg') imageBox.style.aspectRatio = '1 / 1';
             var image = document.createElement('img');
             image.alt = descriptions[name] || (i + 1) + '번째 추억 사진';
-            image.width = 1200;
-            image.height = 1600;
+            image.width = landscape ? 1600 : 1200;
+            image.height = landscape ? 1200 : 1600;
             image.loading = 'lazy';
             image.decoding = 'async';
             image.draggable = false;
-            var source = name === '07-wedding.jpg'
-                ? 'assets/gallery-bride-bouquet.jpg?v=20261103-bride-image-fix'
-                : 'photos/' + encodeURIComponent(name) + '?v='
-                    + (name === '15-prayer-pair-right.jpg' ? '20261103-groom-prayer' : '20261102-wood-pin');
+            var source = 'photos/' + encodeURIComponent(name) + '?v=20261214-gallery';
             var settled = false, retried = false;
             function ready() {
                 if (settled) return;
